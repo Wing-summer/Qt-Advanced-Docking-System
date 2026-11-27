@@ -172,16 +172,16 @@ void CFloatingWidgetTitleBar::mousePressEvent(QMouseEvent *ev)
 		{
 			// Forward the event to the container for resize handling.
 			// Create a new event in the container's coordinate space.
-			QMouseEvent* forwardedEvent = new QMouseEvent(
-				QEvent::MouseButtonPress,
-				containerPos,
-				ev->globalPos(),
-				ev->button(),
-				ev->buttons(),
-				ev->modifiers()
-			);
-			QApplication::sendEvent(d->FloatingWidget, forwardedEvent);
-			return;
+            QMouseEvent* forwardedEvent =
+                new QMouseEvent(QEvent::MouseButtonPress, containerPos,
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+                                ev->globalPosition(),
+#else
+                                ev->globalPos(),
+#endif
+                                ev->button(), ev->buttons(), ev->modifiers());
+            QApplication::sendEvent(d->FloatingWidget, forwardedEvent);
+            return;
 		}
 
 		d->DragState = DraggingFloatingWidget;
@@ -214,15 +214,15 @@ void CFloatingWidgetTitleBar::mouseMoveEvent(QMouseEvent *ev)
 		// When not dragging, let the container handle cursor updates for resize edges.
 		// Forward the move event so the container can update the cursor shape.
 		QPoint containerPos = mapTo(d->FloatingWidget, ev->pos());
-		QMouseEvent* forwardedEvent = new QMouseEvent(
-			QEvent::MouseMove,
-			containerPos,
-			ev->globalPos(),
-			ev->button(),
-			ev->buttons(),
-			ev->modifiers()
-		);
-		QApplication::sendEvent(d->FloatingWidget, forwardedEvent);
+        QMouseEvent* forwardedEvent =
+            new QMouseEvent(QEvent::MouseMove, containerPos,
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+                            ev->globalPosition(),
+#else
+                            ev->globalPos(),
+#endif
+                            ev->button(), ev->buttons(), ev->modifiers());
+        QApplication::sendEvent(d->FloatingWidget, forwardedEvent);
 		Super::mouseMoveEvent(ev);
 		return;
 	}
